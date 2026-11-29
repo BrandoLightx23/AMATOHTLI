@@ -5,6 +5,7 @@
 Un museo digital para explorar el arte de las culturas originarias de América a partir de colecciones reales de museos.
 
 **Ver la aplicación en línea: https://amatohtli-frontend-opal.vercel.app/**
+**Ver el video en youtube: https://www.youtube.com/watch?v=jjplu_EO4yM**
 
 1064 piezas · 7 colecciones · Mapa interactivo · Línea temporal · 5 juegos
 
