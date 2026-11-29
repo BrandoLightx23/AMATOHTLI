@@ -4,8 +4,7 @@
 
 Servicio que reúne piezas de arte precolombino de siete colecciones de museos, las limpia, las traduce y las entrega al sitio web a través de una API.
 
-Rama principal: `main` del repositorio `BrandoLightx23/AMATOHTLI_BACKEND`.
-Frontend que lo consume: https://amatohtli-frontend-opal.vercel.app/
+
 
 PostgreSQL (Supabase) · Express · Wikimedia Commons · Wikidata · LibreTranslate
 
