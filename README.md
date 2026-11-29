@@ -1,40 +1,161 @@
-﻿# AMATOHTLI frontend
+# AMATOHTLI Frontend
 
-React + Vite + Three.js, conectado al catálogo PostgreSQL del backend. Arranca el backend (puerto 3000 o 3001) y este frontend en paralelo.
+### La cara visible del museo digital
 
-```powershell
-npm ci
-npm run dev
+Sitio web para explorar más de mil piezas de arte precolombino de siete museos: buscarlas, ubicarlas en un mapa, verlas en una línea de tiempo y jugar con ellas.
+
+Ver la aplicación en línea: https://amatohtli-frontend-opal.vercel.app/
+
+React · Vite · Three.js · conectado al catálogo real del backend
+
+---
+
+## En palabras simples
+
+Si el backend es la trastienda del museo, este proyecto es la sala de exhibición: lo que ve y toca el público.
+
+Las piezas no están escritas dentro del sitio. Cada vez que alguien entra, el frontend le pide al backend el catálogo (más de 1000 piezas con foto, cultura, lugar, fecha y material) y lo dibuja en pantalla. Por eso las fichas, los filtros, el mapa, la línea de tiempo y los juegos usan **datos reales** y no ejemplos.
+
+Para un programador, la idea es esta:
+
+```text
+Navegador  ->  Frontend (React + Vite)  ->  /api  ->  Backend (Express)  ->  PostgreSQL
 ```
 
-Vite sirve el frontend en `http://localhost:5173` y reenvía `/api` al backend configurado en `.env.local` (puerto 3001 en esta copia; 3000 por defecto). El backend debe estar activo; también puedes ejecutar `npm run dev` desde la carpeta superior para arrancar ambos.
+El backend vive en otro repositorio: `BrandoLightx23/AMATOHTLI_BACKEND`.
 
-- `catalog.js`: carga y adapta todas las piezas de `/api/objects`. Usa URLs de imágenes reales, inventarios del catálogo e idioma de la API.
-- `src.jsx`: vistas Inicio, Colección, Línea de tiempo, Mapa, Juegos y Acerca de.
-- `games/`: cinco juegos adaptados del frontend aportado, con carga diferida y piezas reales del catálogo.
-- `i18n/`: textos de interfaz ES/EN. Los campos del catálogo dependen de las traducciones disponibles en el backend.
-- `terrain.jsx`: relieve interpretativo con carga diferida y respaldo 2D.
-- `public/images/`: mapa, portada ilustrativa y fuentes del diseño. Las tarjetas y fichas utilizan las imágenes del catálogo.
-- `qa/integration.cjs`: comprobación de la conexión real y los estados de error.
-- `qa/games.cjs`: partidas completas en escritorio y móvil, puntuaciones, dificultades, modos, teclado, idiomas y errores de la API.
+---
 
-`npm run build` genera `dist`. El backend también sirve esa compilación desde su propio puerto. `npm run preview` conserva el proxy de `/api`.
+## Qué puedes hacer en el sitio
 
-El HTML autónomo del prototipo anterior no contiene la integración: usa el proyecto servido por HTTP para consultar los datos reales. Las pruebas visuales antiguas que esperan diez piezas corresponden al prototipo; `test:integration` valida el catálogo conectado actual.
+| Sección | Lo que encuentras |
+|---|---|
+| Inicio | La portada del museo y los números clave de la colección. |
+| Colección | El catálogo completo (1064 piezas). Puedes elegir una colección, buscar por texto, filtrar por cultura, material y región, y guardar tus favoritas. |
+| Línea temporal | Las piezas organizadas por época, con gráfico de barras, zoom y un botón de "Contexto histórico" en cada periodo. |
+| Mapa | Un atlas de América con marcadores, regiones para explorar, zoom y vista 2D o relieve 3D. |
+| Juegos | Cinco juegos para aprender jugando con las piezas reales. |
+| Acerca de | La historia del proyecto, una nota sobre procedencia y los créditos. |
 
-## Juegos
+### Las colecciones disponibles
 
-- **Memorama:** 6, 10 o 15 parejas; temporizador, movimientos, 150 puntos por pareja, penalización de 20 por fallo y bono al completar.
-- **Une la pieza:** tres rondas de 4, 6 u 8 piezas. Selección por imagen o por nombre, 100 puntos por conexión y penalización de 25 por fallo. Se evitan nombres duplicados en una ronda.
-- **Museo Match:** tablero de 8 × 8 con seis imágenes; 60 segundos, 25 intercambios válidos o práctica sin límite. Se deshacen los intercambios sin combinación, se resuelven cascadas y se reorganiza un tablero sin movimientos. Cada ficha eliminada suma 20 puntos. Flechas para navegar y Enter o espacio para seleccionar.
-- **Adivina la cultura** y **¿De dónde es?:** diez piezas distintas con cuatro respuestas por pregunta, corrección y resultado final. Se excluyen los metadatos desconocidos.
+| Colección | Piezas |
+|---|---|
+| Rietberg | 681 |
+| Metropolitan | 255 |
+| Cleveland · Maya | 47 |
+| LACMA | 33 |
+| Cleveland · Metalurgia | 27 |
+| Birmingham | 12 |
+| Bern | 9 |
+| **Total** | **1064** |
 
-Todos los juegos usan las imágenes y metadatos de la API, muestran un respaldo si falla una imagen y deshabilitan el inicio cuando faltan datos. Los temporizadores y las acciones pendientes se cancelan al reiniciar o salir; cambiar de idioma inicia una partida nueva en ese idioma. Las puntuaciones corresponden a la sesión y no se envían al backend.
+Las piezas vienen de 10 países y suman 149 atribuciones culturales registradas. Estas cifras son las que muestra el sitio hoy y cambian si el backend sincroniza datos nuevos.
+
+---
+
+## Los juegos
+
+Los cinco juegos usan las imágenes y los datos del catálogo. Las puntuaciones son de la sesión actual y **no se envían al backend**.
+
+| Juego | Cómo se juega | Puntos |
+|---|---|---|
+| **Memorama** | Encuentra las parejas. Elige 6, 10 o 15 parejas. Hay temporizador y contador de movimientos. | 150 por pareja, menos 20 por cada fallo, más un bono al completar. |
+| **Une la pieza** | Tres rondas de 4, 6 u 8 piezas. Relaciona cada imagen con su nombre, tocando primero la imagen o primero el nombre. No se repiten nombres dentro de una ronda. | 100 por conexión, menos 25 por cada fallo. |
+| **Museo Match** | Tablero de 8 × 8 con seis imágenes. Intercambia piezas vecinas y alinea tres iguales. Tres modos: 60 segundos, 25 intercambios válidos o práctica sin límite. | 20 por cada ficha eliminada. |
+| **Adivina la cultura** | Diez piezas distintas, cuatro respuestas por pregunta, con corrección y resultado final. | Según aciertos. |
+| **¿De dónde es?** | Igual que el anterior, pero adivinando el lugar de origen. | Según aciertos. |
+
+### Detalles de Museo Match
+
+- Un intercambio que no forma combinación se deshace solo.
+- Las combinaciones en cadena (cascadas) se resuelven automáticamente.
+- Si el tablero se queda sin movimientos posibles, se reorganiza.
+- Se puede jugar con teclado: flechas para moverte y Enter o espacio para seleccionar.
+
+### Lo que comparten todos los juegos
+
+- Si una imagen no carga, muestran un respaldo en lugar de romperse.
+- El botón de inicio queda deshabilitado si faltan datos.
+- Los temporizadores y las acciones pendientes se cancelan al reiniciar o salir.
+- Los juegos de adivinanza excluyen las piezas con metadatos desconocidos.
+- Cambiar de idioma inicia una partida nueva en ese idioma.
+- Se cargan solo cuando se abren (carga diferida), para que el sitio arranque más rápido.
+
+---
+
+## Idiomas
+
+La interfaz (menús, botones, mensajes) está en **español e inglés**, con textos en la carpeta `i18n/`.
+
+Los datos de las piezas (título, descripción, material) dependen de las traducciones que tenga el backend. Si una pieza no tiene traducción al inglés, se muestra en su idioma original.
+
+---
+
+## Cómo ejecutarlo
+
+### Qué necesitas
+
+- Node.js instalado.
+- El backend corriendo, en el puerto 3000 o 3001. Sin él, el sitio abre pero no puede mostrar piezas.
+
+### Pasos
 
 ```powershell
-npm run test:games:engine
-npm run test:games
-npm run test:i18n
+npm ci          # instala lo necesario (solo la primera vez)
+npm run dev     # arranca el frontend
 ```
 
-El motor se verifica sin navegador; la prueba funcional requiere Chrome, Edge o Chromium de Playwright. También admite `BROWSER_PATH` y `FRONTEND_URL`.
+Vite sirve el frontend en `http://localhost:5173` y reenvía las peticiones de `/api` al backend. El archivo `.env.local` indica a qué puerto del backend se conecta: en esta copia es el 3001, y por defecto el 3000.
+
+Para arrancar frontend y backend a la vez, ejecuta `npm run dev` desde la carpeta superior.
+
+### Versión final
+
+```powershell
+npm run build     # genera la carpeta dist
+npm run preview   # prueba la compilación (mantiene la conexión a /api)
+```
+
+El backend también puede servir esa compilación desde su propio puerto.
+
+---
+
+## Estructura del proyecto
+
+| Archivo o carpeta | Para qué sirve |
+|---|---|
+| `catalog.js` | Pide las piezas a `/api/objects` y las adapta para la interfaz. Usa las URLs de imágenes reales, los inventarios del catálogo y el idioma de la API. |
+| `src.jsx` | Las seis vistas: Inicio, Colección, Línea de tiempo, Mapa, Juegos y Acerca de. |
+| `games/` | Los cinco juegos, con carga diferida y piezas reales del catálogo. |
+| `i18n/` | Textos de la interfaz en español e inglés. |
+| `terrain.jsx` | Relieve 3D del mapa, con carga diferida y respaldo en 2D. |
+| `public/images/` | Mapa base, portada ilustrativa y fuentes del diseño. Las tarjetas y fichas usan las imágenes del catálogo. |
+| `qa/integration.cjs` | Comprueba la conexión real con el backend y los estados de error. |
+| `qa/games.cjs` | Partidas completas en escritorio y móvil: puntuaciones, dificultades, modos, teclado, idiomas y errores de la API. |
+
+---
+
+## Pruebas
+
+```powershell
+npm run test:integration    # catálogo conectado y estados de error
+npm run test:games:engine   # reglas y puntuaciones de los juegos
+npm run test:games          # partidas completas en escritorio y móvil
+```
+
+Qué esperar de cada una:
+
+- Las pruebas de integración necesitan el backend activo.
+- Las pruebas visuales antiguas que esperan diez piezas corresponden al prototipo anterior. Para el catálogo actual usa `test:integration`.
+
+---
+
+
+## Créditos
+
+- Colecciones: Museum Rietberg (Zúrich), Metropolitan Museum of Art, Cleveland Museum of Art, Los Angeles County Museum of Art, Birmingham Museum of Art e Historisches Museum Bern, a través de sus catálogos.
+- Recursos de referencia: Wikimedia Commons y Wikidata.
+- Imagen de portada generada con IA.
+
+*Arte. Territorio. Memoria.*
