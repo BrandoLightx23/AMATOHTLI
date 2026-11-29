@@ -130,18 +130,6 @@ Basado en React, Vite y Three.js (relieve 3D del mapa), con iconos Lucide. Publi
 
 ---
 
-## Pendientes por revisar
-
-Detalles que se notan en la versión publicada y conviene corregir:
-
-- **Acento faltante:** el menú dice "Linea temporal" sin acento. Debe ser "Línea temporal".
-- **Pieza en el bloque equivocado:** una figura fechada en "700 a. C. – 100 d. C." aparece dentro de 100–500 d.C., mientras "Antes de 100 d.C." muestra 0 piezas.
-- **Títulos mezclados o repetidos:** hay fichas como "Tissues con muestras de animales" (mezcla idiomas) y "Tejido tejido con dos figuras" (palabra repetida).
-- **Región "Región sin registrar":** aparece en el mapa como si fuera una región más. Quizás convenga presentarla distinto o explicarla.
-- **Mapa:** el texto "Toca un punto para explorar" queda tapado por los botones de zoom.
-- **Acerca de:** la sección se ve muy desvaída (bajo contraste) y cuesta leerla.
-- **Fecha histórica en traducciones:** el texto del siglo VII dice que Tikal derrotó a Calakmul en 732 d.C.; suele fecharse en 695 d.C.
-- **Idioma:** el diccionario de textos ya incluye inglés; falta confirmar que esté activo en el selector.
 
 ---
 
