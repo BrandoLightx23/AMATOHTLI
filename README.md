@@ -24,8 +24,6 @@ El HTML autónomo del prototipo anterior no contiene la integración: usa el pro
 
 ## Juegos
 
-Abre `http://localhost:5173/#juegos`.
-
 - **Memorama:** 6, 10 o 15 parejas; temporizador, movimientos, 150 puntos por pareja, penalización de 20 por fallo y bono al completar.
 - **Une la pieza:** tres rondas de 4, 6 u 8 piezas. Selección por imagen o por nombre, 100 puntos por conexión y penalización de 25 por fallo. Se evitan nombres duplicados en una ronda.
 - **Museo Match:** tablero de 8 × 8 con seis imágenes; 60 segundos, 25 intercambios válidos o práctica sin límite. Se deshacen los intercambios sin combinación, se resuelven cascadas y se reorganiza un tablero sin movimientos. Cada ficha eliminada suma 20 puntos. Flechas para navegar y Enter o espacio para seleccionar.
